@@ -1,0 +1,39 @@
+services:
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+
+    container_name: eventora-frontend
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+    networks:
+      - eventora-ntw
+
+      
+  backend:
+    container_name: eventora-backend
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    
+
+    env_file:
+      - ./server/.env
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
+    networks:
+      - eventora-ntw  
+
+networks:
+  eventora-ntw:
+    driver: bridge
