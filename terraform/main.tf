@@ -1,14 +1,12 @@
-
-
-resource "aws_security_group" "eventora-sg" {
-  name = "eventora-sg"
+resource "aws_security_group" "eventora_sg" {
+  name        = "eventora-sg"
   description = "Security group for Eventora MERN application"
 
   ingress {
-    from_port        = 0
-    to_port          = 0
-    protocol         = "tcp"
-    cidr_blocks      = ["0.0.0.0/0"]
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   ingress {
@@ -28,10 +26,10 @@ resource "aws_security_group" "eventora-sg" {
   }
 
   egress {
-    from_port        = 0
-    to_port          = 0
-    protocol         = "-1"
-    cidr_blocks      = ["0.0.0.0/0"]
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   tags = {
@@ -42,9 +40,11 @@ resource "aws_security_group" "eventora-sg" {
 
 
 resource "aws_instance" "eventora_ec2" {
-  ami           = "ami-02254f23edf01d2b6"
-  instance_type = "t2.micro"
-  
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  key_name               = var.key_name
+  vpc_security_group_ids = [aws_security_group.eventora_sg.id]
+
   tags = {
     Name = "Eventora EC2"
   }
