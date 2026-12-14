@@ -18,6 +18,11 @@ variable "instance_type" {
 
 # EC2 Key Pair
 variable "key_name" {
-  type = string
+  type    = string
   default = "devops-key"
+}
+
+variable "ssh_cidr" {
+  type    = string
+  default = "0.0.0.0/0"
 }
